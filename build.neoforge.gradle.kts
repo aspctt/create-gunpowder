@@ -1,8 +1,12 @@
+import me.modmuss50.mpp.ModPublishExtension
+
 plugins {
     id("java-library")
     id("maven-publish")
     id("net.neoforged.moddev") version "2.0.137"
     id("idea")
+    // No version: the root project declares it, for the reason given in stonecutter.gradle.kts
+    id("me.modmuss50.mod-publish-plugin")
 }
 
 apply(from = rootProject.file("common.gradle.kts"))
@@ -104,3 +108,83 @@ val generateModMetadata = tasks.register<ProcessResources>("generateModMetadata"
 }
 sourceSets.main.get().resources.srcDir(generateModMetadata)
 neoForge.ideSyncTask(generateModMetadata)
+
+// Releasing: this target's uploads. The root project holds the shared settings, the changelog and the GitHub
+// release these jars are attached to, all in stonecutter.gradle.kts. The block lives in this script rather
+// than in common.gradle.kts because a script applied with apply(from) compiles without the plugin's classes.
+publishMods {
+    // Locals rather than script-level values, so the changelog lambda captures a string rather than the
+    // script object, which the configuration cache cannot store.
+    val modVersion = prop("mod_version")
+    val releaseVersion = project.version.toString()
+
+    // The Minecraft versions this jar is listed for on Modrinth and CurseForge. Spelled out rather than taken
+    // from minecraft_version_range, which is a Maven range neither portal can read.
+    val releaseMinecraftVersions = prop("release_minecraft_versions").split(",").map { it.trim() }
+
+    // "1.21-1.21.1" for a jar covering several versions, which is how a title shows a range
+    val releaseMinecraftLabel = if (releaseMinecraftVersions.size == 1) {
+        releaseMinecraftVersions.single()
+    } else {
+        "${releaseMinecraftVersions.first()}-${releaseMinecraftVersions.last()}"
+    }
+
+    val rootPublishMods = rootProject.the<ModPublishExtension>()
+
+    file = tasks.jar.flatMap { it.archiveFile }
+    // The portals show no release title above the notes, so they get the version as a heading
+    changelog = rootPublishMods.changelog.map { "## $modVersion\n\n$it" }
+    type = STABLE
+    // The version the jar and the mods list carry, such as 1.0.3+1.21.1-neoforge, which is how every earlier
+    // Modrinth version and CurseForge file was numbered. The loader stays in it even while NeoForge is the
+    // only target, since the jar name and the mod metadata carry it too.
+    version = releaseVersion
+    modLoaders.add("neoforge")
+    dryRun = rootPublishMods.dryRun
+
+    modrinth {
+        accessToken = providers.environmentVariable("MODRINTH_TOKEN")
+        projectId = "qHEtfznL"
+        // "Create: Gunpowder 1.0.3 for NeoForge 1.21.1", as the earlier versions are titled
+        displayName = "${prop("mod_name")} $modVersion for NeoForge $releaseMinecraftLabel"
+        minecraftVersions.addAll(releaseMinecraftVersions)
+        additionalFile(tasks.named("sourcesJar")) {
+            type = SOURCES_JAR
+        }
+        // Required in neoforge.mods.toml, and on every earlier Modrinth version
+        requires("create")
+    }
+
+    curseforge {
+        accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
+        projectId = "1422148"
+        // Titled with the same version number as on Modrinth, such as "1.0.3+1.21.1-neoforge"
+        displayName = releaseVersion
+        minecraftVersions.addAll(releaseMinecraftVersions)
+        // The project page lists the mod for Client & Server
+        client = true
+        server = true
+        changelogType = "markdown"
+        // Required, as neoforge.mods.toml declares it. The earlier files listed Create and Create Fabric as
+        // optional, which the metadata never said.
+        requires("create")
+        // CurseForge files an additional file under the main one it was uploaded with
+        additionalFile(tasks.named("sourcesJar")) {
+            name = "$releaseVersion-sources"
+        }
+    }
+
+    // Only the main jar goes on GitHub, as with the earlier releases. The root project orders these uploads
+    // by target.
+    val githubPlatform = github {
+        accessToken = providers.environmentVariable("GITHUB_TOKEN")
+    }
+
+    // parent() attaches this jar to the root project's release. It creates the root's GitHub task on the
+    // spot, and that task fixes its dry run flag as it is created, which reads all three tokens. Called while
+    // configuring, it made the tokens inputs of every build's configuration cache, so it waits until this
+    // target's own GitHub task is created, which only a build that publishes does.
+    tasks.named("publishGithub") {
+        githubPlatform.get().parent(rootProject.tasks.named("publishGithub"))
+    }
+}

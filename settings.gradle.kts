@@ -16,6 +16,8 @@ stonecutter {
     create(rootProject) {
         // One target per loader per Minecraft version. The node name carries the loader and the value is
         // the Minecraft version it builds against, so the loader is readable from the target you are on.
+        // publishMods uploads the targets in this order: oldest Minecraft version first, and NeoForge before
+        // Fabric where both build for the same version.
         version("1.21.1-neoforge", "1.21.1")
         // Prepared but not declared. versions/1.21.1-fabric, its build script and its fabric.mod.json are
         // in place, but Create's Fabric port has no 1.21.1 build for this mod to compile against. Declaring

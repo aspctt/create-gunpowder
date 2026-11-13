@@ -46,3 +46,8 @@ val generateModMetadata = tasks.register<ProcessResources>("generateModMetadata"
     into(layout.buildDirectory.dir("generated/sources/modMetadata"))
 }
 sourceSets.main.get().resources.srcDir(generateModMetadata)
+
+// Releasing: not set up yet. Nothing this target builds can ship until Create's Fabric port reaches 1.21.1,
+// so it has no publishMods block, and the upload ordering in stonecutter.gradle.kts passes over it. Declaring
+// the target for release means applying mod-publish-plugin here and writing a block like the NeoForge one,
+// with fabric as the loader and Create's Fabric port as the dependency.
