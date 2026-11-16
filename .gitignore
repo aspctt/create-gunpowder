@@ -66,9 +66,9 @@ hs_err_pid*.log
 # which forbid redistribution. This mod is All Rights Reserved and ships none
 # of them.
 #
-# photoshop/ is deliberately NOT ignored. It holds the layered sources for the
-# mod icon and the store gallery, which are this project's own artwork and are
-# tracked with it.
+# external-files/photoshop/ holds the layered sources for the mod icon, the
+# recipe path image and the store gallery. They stay local too. Only the
+# exported icon is tracked, as src/main/resources/icon.png.
 #
 # Remove an entry only if you deliberately intend to publish it. See NOTICE.
 ###############################################################################
