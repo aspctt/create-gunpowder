@@ -1,4 +1,4 @@
-# <p align="center" style="text-align: center;"><img alt="Banner" src="https://i.ibb.co/MxQB7yT6/Create-Gunpowder-Title.png"></p>
+# <p align="center" style="text-align: center;"><img alt="Banner" src="https://cdn.jsdelivr.net/gh/aspctt/create-gunpowder@main/assets/title.png"></p>
 
 <p align="center" style="text-align: center;"><img alt="Available for" src="https://img.shields.io/badge/Available_for-1.21.1-blue"> <img alt="Requires" src="https://img.shields.io/badge/Requires-Create_6.0.x-blueviolet"> <img alt="License" src="https://img.shields.io/badge/License-All_Rights_Reserved-red"></p>
 
@@ -26,7 +26,7 @@ Mix Volatile Powder + Mineral Dust + Water + Heat --> 2x Gunpowder
 
 Create's own millstone recipes for coal, charcoal and sandstone move to the crushing wheels with the same outputs. The millstone always gives the dusts, while the wheels keep making dye and sand.
 
-<p align="center" style="text-align: center;"><img alt="Recipe Path" src="https://i.ibb.co/0yJMJksy/Recipe-Path-Transparent.png"></p>
+<p align="center" style="text-align: center;"><img alt="Recipe Path" src="https://cdn.jsdelivr.net/gh/aspctt/create-gunpowder@main/assets/recipe-path-transparent.png"></p>
 
 ### Requirements
 

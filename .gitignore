@@ -67,8 +67,10 @@ hs_err_pid*.log
 # of them.
 #
 # external-files/photoshop/ holds the layered sources for the mod icon, the
-# recipe path image and the store gallery. They stay local too. Only the
-# exported icon is tracked, as src/main/resources/icon.png.
+# recipe path image and the store gallery. They stay local too. Only exports
+# are tracked: the icon as src/main/resources/icon.png, and the title and recipe
+# path images under assets/, where the README and mod page description load
+# them from through jsDelivr.
 #
 # Remove an entry only if you deliberately intend to publish it. See NOTICE.
 ###############################################################################
