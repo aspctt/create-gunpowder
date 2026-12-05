@@ -37,7 +37,7 @@ Create's own millstone recipes for coal, charcoal and sandstone move to the crus
 
 <div align="center">
 
-![Recipe Path](https://cdn.modrinth.com/data/cached_images/d6c9891031b95f3a67822b1bd91b00e74c499e22.png)
+![Recipe Path](https://cdn.jsdelivr.net/gh/aspctt/create-gunpowder@main/assets/recipe-path-transparent.png)
 
 </div>
 
